@@ -1,0 +1,158 @@
+/* Maison: an architect's floor plan on drafting paper, annotated with sun and care notes (the prototype's design).
+   White paper, plan blue strokes, sun yellow accent, soft room tints by use; light and dark themes (the devkit sets
+   data-theme, the system otherwise). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#151a22,#e6ebf2);--mute:light-dark(#5a6473,#9aa6b5);--blue:light-dark(#1f4fd8,#6f95ff);--soft:light-dark(#eef2fb,#161d2b);--line:light-dark(#d6dceb,#263046);--sun:#f5b700;--card:light-dark(#ffffff,#121826);--warn:light-dark(#b45309,#f59e0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+/* hidden means hidden, whatever display a rule gives the element (the 3D controls, the hour slider) */
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+.band{padding:clamp(16px,3vw,36px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.on{background:var(--sun);border-color:var(--sun);color:#151a22}
+.danger{color:#b3261e;border-color:#b3261e}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{border-bottom:1.5px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:end}
+.top h1{font-size:clamp(34px,5vw,52px);color:var(--blue)}
+.top p{margin:6px 0 0;color:var(--mute)}
+.matin{background:var(--soft);border-radius:16px;padding:14px 18px}
+.matin b{display:block;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.matin ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.matin li{display:grid;grid-template-columns:6.5em 1fr;gap:8px}
+.matin li span:first-child{font-weight:600}
+.banner{background:var(--warn);color:#fff;padding:8px max(4vw,14px);font-size:14px}
+
+.planwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.stage{position:relative;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);height:min(64vh,560px);min-height:340px;touch-action:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.stage canvas.view3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+/* the compass follows the camera on the kit's motion tokens (their values as fallbacks until the page links the kit's
+   ui/tokens.css); reduced motion stops it above */
+.stage .rose3d{position:absolute;top:10px;left:10px;width:64px;height:64px;pointer-events:none;transition:transform var(--ui-dur-fast,120ms) var(--ui-ease-move,cubic-bezier(.4,0,.2,1))}
+.stage .rose3d[hidden]{display:none}
+.stage .rose3d svg{width:100%;height:100%;display:block}
+.stage .zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}
+.stage .zoom .btn{min-width:44px;padding:0;background:var(--bg);font-size:20px}
+.tools .grow{flex:1}
+.stage .room{cursor:move}.stage .zone,.stage .device,.stage .win{cursor:pointer}.stage .handle{cursor:nwse-resize}
+.stage circle.handle,.stage g.handle{cursor:move}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.sl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin-top:10px}
+.sl input,.sl select{width:100%}
+.sl select{min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 8px}
+.sl.need{grid-template-columns:auto minmax(0,1fr)}
+.sl.need .hint{grid-column:1/-1;margin:0}
+#calqueRow{grid-template-columns:auto minmax(0,1fr)}
+#heureRow{grid-template-columns:auto minmax(0,1fr) auto auto}
+.btn.play{min-height:36px;padding:0 12px}
+.heat-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.legend{display:inline-grid;grid-template-columns:auto auto;gap:2px 8px;font-size:12px}
+.legend .bar{grid-column:1/-1;width:160px;height:10px;border-radius:5px;border:1px solid var(--line)}
+.legend span:last-child{text-align:right}
+.side{border:1.5px solid var(--line);border-radius:16px;padding:16px;align-self:start;display:grid;gap:12px}
+.side h3{font-size:22px}
+.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.f input,.f select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);width:100%}
+.f input[type=range]{min-height:32px;padding:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.box{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;display:grid;gap:6px}
+.box.start{margin-bottom:10px}
+.obst summary{cursor:pointer;font-weight:600}
+.obst[open] summary{margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cal{display:flex;justify-content:space-between}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--line);color:var(--ink)}
+.l-faible{background:light-dark(#e5e7eb,#2a3142)}.l-moyenne{background:light-dark(#fde9a6,#5a4a12)}.l-forte{background:var(--sun);color:#151a22}
+.late{color:var(--warn);font-weight:600}
+.smp{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 24px}
+.smp button{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:13px}
+#st{position:fixed;right:16px;bottom:16px;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 14px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+#st.on{opacity:1}
+.tabs{border-bottom:1.5px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,14px) 0}
+.tabs a{flex:none;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:10px 10px 0 0;color:var(--ink);text-decoration:none;font-weight:600;border:1.5px solid transparent;border-bottom:0}
+.tabs a[aria-selected=true]{background:var(--soft);border-color:var(--line)}
+.count{background:var(--warn);color:#fff;border-radius:999px;font-size:12px;padding:0 7px}
+.care-h{margin-bottom:4px}.care-h h2{font-size:30px}.grow{flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;background:var(--card)}
+.card.focus{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun)}
+.card-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:19px}
+.card .qr{background:#fff;border-radius:8px;padding:2px;flex:none}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.task small{display:block;color:var(--mute);font-size:13px}
+.task small.late{color:var(--warn);font-weight:600}
+.every{font-size:13px;color:var(--mute)}
+.every input{width:5em;min-height:32px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 6px}
+.task .btn{min-height:40px;padding:0 12px}
+.add-task{display:grid;grid-template-columns:minmax(0,1fr) 5.5em auto;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.add-task input{min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg)}
+.ph{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.ph figure{margin:0;flex:none;width:170px;font-size:13px;display:grid;gap:4px}
+.ph img{width:170px;height:128px;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}
+.ph figcaption{color:var(--mute);display:grid;gap:4px}
+.ph input{min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 6px;background:var(--bg);font-size:14px}
+.ph .btn{min-height:34px;font-size:14px}
+.card-h select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 8px}
+.card-h label.btn{display:inline-flex;align-items:center}
+.guide-w{max-width:760px}.guide{display:grid;gap:12px;margin:12px 0}
+.guide-out{width:100%;margin-top:10px;border:1.5px solid var(--sun);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit}
+.ph figcaption .chip{justify-self:start}
+/* the inventory and the seasonal check-lists */
+.inv-tools{margin-top:12px}
+.inv-tools input{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);max-width:520px}
+.add-item{grid-template-columns:minmax(0,1fr) minmax(0,12em) auto;max-width:640px;margin-top:10px;border-top:0}
+.add-item select,.add-task select{min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 6px}
+.card .where{margin:0;font-size:14px}
+.card details summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.card details[open]{display:grid;gap:8px}
+.files{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.files li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.files .btn{min-height:32px;font-size:13px;padding:0 10px}
+.chk{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.chk li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:4px}
+.chk label{flex:1;display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}
+.chk input{width:20px;height:20px}
+.chk small{color:var(--mute);font-size:12px}
+.chk .btn{min-height:32px;padding:0 10px}
+#checklist{margin-top:14px}
+#add-chk{grid-template-columns:minmax(0,1fr) auto auto}
+/* a scan's preview */
+.box.scan{gap:8px}
+.scan-svg{width:100%;max-height:min(50vh,420px);border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+/* a photo plan: the proposal and the image side by side, one above the other on a phone */
+.scan-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;align-items:start}
+.scan-img{width:100%;max-height:min(50vh,420px);object-fit:contain;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.tools label.btn{display:inline-flex;align-items:center}
+/* scenes and automations */
+.scene-f,.auto-f{display:grid;gap:8px}
+.scene-f .sa{border-top:1px solid var(--line);padding-top:6px}
+.card .why{margin:0;font-size:14px;background:var(--soft);border-radius:10px;padding:8px 10px}
+.comfort-parts{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+#bus-devices .card{display:grid;gap:8px;max-width:640px}
+#bus-devices code{font-size:13px}
+#add-scene{grid-template-columns:minmax(0,1fr) 0 auto}
+.f textarea{min-height:80px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);width:100%;font:inherit}
+.signin{max-width:560px;display:grid;gap:12px}
+.signin input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);flex:1}
+.keys{margin:0;padding-left:18px;font-size:14px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.labels{display:none}
+@media print{
+  body.print-labels>*:not(.labels){display:none!important}
+  body.print-labels .labels{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;padding:8mm}
+  .label{margin:0;border:1px dashed #999;border-radius:4mm;padding:4mm;text-align:center;break-inside:avoid;color:#000;font-size:11pt}
+  .label img{width:40mm;height:40mm}
+}
+@media(max-width:900px){.planwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}.matin li{grid-template-columns:minmax(0,1fr)}}

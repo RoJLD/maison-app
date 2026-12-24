@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "identifier": "8B9C4C8E-0000-4000-8000-000000000010",
+  "rooms": [
+    {
+      "identifier": "R1",
+      "walls": [
+        { "identifier": "W1", "category": { "wall": {} }, "dimensions": [4, 2.5, 0], "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 1.25, -1.5, 1]] },
+        { "identifier": "W2", "category": { "wall": {} }, "dimensions": [3, 2.5, 0], "transform": [[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [2, 1.25, 0, 1]] },
+        { "identifier": "W3", "category": { "wall": {} }, "dimensions": [4, 2.5, 0], "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 1.25, 1.5, 1]] },
+        { "identifier": "W4", "category": { "wall": {} }, "dimensions": [3, 2.5, 0], "transform": [[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [-2, 1.25, 0, 1]] }
+      ],
+      "floors": [
+        { "identifier": "S1", "category": { "floor": {} }, "dimensions": [4, 3, 0],
+          "transform": [[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]],
+          "polygonCorners": [[-2, -1.5, 0], [2, -1.5, 0], [2, 1.5, 0], [-2, 1.5, 0]] }
+      ],
+      "doors": [], "windows": [], "openings": [], "objects": []
+    },
+    {
+      "identifier": "R2",
+      "walls": [],
+      "floors": [
+        { "identifier": "S2", "category": { "floor": {} }, "dimensions": [3, 3, 0],
+          "transform": [[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [3.5, 0, 0, 1]],
+          "polygonCorners": [[-1.5, -1.5, 0], [1.5, -1.5, 0], [1.5, 1.5, 0], [0, 1.5, 0], [-1.5, 1.5, 0]] }
+      ],
+      "windows": [
+        { "identifier": "F2", "category": { "window": {} }, "dimensions": [1.4, 1.2, 0], "transform": [[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [5, 1.5, 0, 1]] }
+      ],
+      "doors": [],
+      "openings": [
+        { "identifier": "OP1", "category": { "opening": {} }, "dimensions": [1, 2.1, 0], "transform": [[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [2, 1.05, -0.8, 1]] }
+      ],
+      "objects": [
+        { "identifier": "O3", "category": { "sofa": {} }, "dimensions": [2.1, 0.8, 0.9], "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [3.5, 0.4, 1, 1]] }
+      ]
+    }
+  ],
+  "sections": [
+    { "label": "bedroom", "center": [0, 0, 0], "story": 0 },
+    { "label": { "livingRoom": {} }, "center": [3.5, 0, 0], "story": 0 }
+  ]
+}
