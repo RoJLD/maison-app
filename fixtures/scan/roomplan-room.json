@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "identifier": "8B9C4C8E-0000-4000-8000-000000000001",
+  "walls": [
+    { "identifier": "W1", "category": { "wall": {} }, "confidence": { "high": {} }, "dimensions": [4, 2.5, 0],
+      "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 1.25, -1.5, 1]] },
+    { "identifier": "W2", "category": { "wall": {} }, "confidence": { "high": {} }, "dimensions": [3, 2.5, 0],
+      "transform": [[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [2, 1.25, 0, 1]] },
+    { "identifier": "W3", "category": { "wall": {} }, "confidence": { "high": {} }, "dimensions": [4, 2.5, 0],
+      "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 1.25, 1.5, 1]] },
+    { "identifier": "W4", "category": { "wall": {} }, "confidence": { "medium": {} }, "dimensions": [3, 2.5, 0],
+      "transform": [[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [-2, 1.25, 0, 1]] }
+  ],
+  "windows": [
+    { "identifier": "F1", "category": { "window": {} }, "confidence": { "high": {} }, "dimensions": [1.2, 1.2, 0],
+      "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0.5, 1.5, -1.5, 1]], "parentIdentifier": "W1" }
+  ],
+  "doors": [
+    { "identifier": "P1", "category": { "door": { "isOpen": false } }, "confidence": { "high": {} }, "dimensions": [0.9, 2, 0],
+      "transform": [[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [-2, 1, 0.5, 1]], "parentIdentifier": "W4" }
+  ],
+  "openings": [],
+  "objects": [
+    { "identifier": "O1", "category": { "bed": {} }, "confidence": { "high": {} }, "dimensions": [2, 0.6, 1.6],
+      "transform": [[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [0.8, 0.3, 0.3, 1]] },
+    { "identifier": "O2", "category": { "storage": {} }, "confidence": { "medium": {} }, "dimensions": [0.8, 1, 0.4],
+      "transform": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -1.5, 0.5, -1.2, 1] }
+  ]
+}

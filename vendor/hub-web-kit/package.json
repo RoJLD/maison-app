@@ -1,0 +1,54 @@
+{
+  "name": "@hub/web-kit",
+  "version": "0.7.0",
+  "private": true,
+  "description": "The hub kit's shared web code: the store (SqlDb over SQLite and D1, migrations, an atomic batch), the server (the Node server's guards and static files, the Workers entry), the AI entry (POST /api/ai/sample, the artifact's sample contract, the Claude API and claude -p runners, a daily cap, a JSON shape check), the page's offline outbox, the devkit's backlog route (GET /api/hub/dev, the brain's reads on 127.0.0.1), Web Push (the devices' subscriptions, the routes, the sender on node:crypto, the VAPID keys, the page's helper) the sign-in routes' rate limit (per client, loopback-aware) and the ingest contract (a runner over a sink of due sources, the ingest API behind a token, its HTTP sink). Copied read-only into each app's vendor/hub-web-kit by hub.ps1 kit-update (ADR-017, ADR-027, ADR-028, ADR-032, ADR-038, ADR-043, ADR-046).",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "files": [
+    "README.md",
+    "src"
+  ],
+  "exports": {
+    "./store": "./src/store/db.ts",
+    "./store/sqlite": "./src/store/sqlite-node.ts",
+    "./server": "./src/server/headers.ts",
+    "./server/node": "./src/server/node.ts",
+    "./server/worker": "./src/server/worker.ts",
+    "./server/limit": "./src/server/limit.ts",
+    "./ai": "./src/ai/index.ts",
+    "./ai/node": "./src/ai/node.ts",
+    "./ingest": "./src/ingest/index.ts",
+    "./dev/node": "./src/dev/node.ts",
+    "./testing": "./src/testing.ts",
+    "./client/outbox": "./src/client/outbox.js",
+    "./push": "./src/push/index.ts",
+    "./push/node": "./src/push/node.ts",
+    "./client/push": "./src/client/push.js"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23"
+  },
+  "peerDependenciesMeta": {
+    "@hono/node-server": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "hono": "^4.13.23",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

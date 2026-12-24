@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison</title>
+<meta name="description" content="Plan, lumière, entretien et guide du logement.">
+<meta name="theme-color" content="#1f4fd8">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div><h1 id="titre">Maison</h1><p>Plan, lumière, entretien et guide du logement.</p></div>
+  <div class="matin"><b>Météo intérieure du matin</b><ul id="matin"><li><span>…</span><span>Chargement…</span></li></ul></div>
+</div></header>
+
+<div class="banner" id="offline" role="status" hidden>Hors ligne : le plan affiché est la dernière copie, les modifications attendront le réseau.</div>
+
+<main class="band view" id="v-signin" hidden><div class="wrap signin">
+  <h2>Bienvenue</h2>
+  <p class="hint">Ton compte s’ouvre avec une passkey : l’empreinte, le visage ou le code de ton appareil. Aucun mot de passe.</p>
+  <div class="row"><button class="btn" id="signin">Se connecter avec une passkey</button></div>
+  <h3>Pas encore de compte</h3>
+  <form class="row" id="signup">
+    <input id="signup-name" placeholder="Ton prénom ou un pseudo" required maxlength="60" aria-label="Nom affiché" autocomplete="nickname">
+    <button class="btn">Créer mon compte</button>
+  </form>
+  <p class="hint" id="signin-note"></p>
+</div></main>
+
+<nav class="tabs" id="tabs"><div class="wrap" role="tablist">
+  <a href="#plan" role="tab" data-tab="plan">Plan</a>
+  <a href="#entretien" role="tab" data-tab="entretien">Entretien <span class="count" id="lateCount" hidden></span></a>
+  <a href="#scenes" role="tab" data-tab="scenes">Domotique</a>
+  <a href="#confort" role="tab" data-tab="confort">Confort <span class="count" id="alertCount" hidden></span></a>
+  <a href="#inventaire" role="tab" data-tab="inventaire">Inventaire</a>
+  <a href="#etat-des-lieux" role="tab" data-tab="etat-des-lieux">État des lieux</a>
+  <a href="#guide" role="tab" data-tab="guide">Guide</a>
+  <a href="#compte" role="tab" data-tab="compte">Compte</a>
+</div></nav>
+
+<main class="band view" id="v-scenes" hidden><div class="wrap">
+  <h2>Scènes</h2>
+  <p class="hint" id="bus-line"></p>
+  <p class="hint">Une scène règle plusieurs appareils d’un coup : à la main, chaque jour à une heure, quand une autre app du hub l’annonce (une session Focus qui commence), au lever ou au coucher du soleil, ou quand quelqu’un rentre ou que tout le monde est parti.</p>
+  <div id="scenes"></div>
+  <div class="row care-h" style="margin-top:24px"><h2>Automatisations</h2><span class="grow"></span><button class="btn ghost" data-a="checkAutos">Vérifier maintenant</button></div>
+  <p class="hint">Chacune garde un appareil dans l’état que sa zone ou sa pièce demande, et dit pourquoi. Maison décide toutes les 5 minutes et n’envoie une commande que quand l’état change.</p>
+  <div id="automations"></div>
+  <div id="bus-devices" style="margin-top:24px"></div>
+  <div id="sensors" style="margin-top:24px"></div>
+  <div id="outside" style="margin-top:24px"></div>
+</div></main>
+
+<main class="band view" id="v-confort" hidden><div class="wrap" id="comfort"></div></main>
+
+<main class="band view" id="v-inventaire" hidden><div class="wrap">
+  <div class="row care-h"><h2>Inventaire</h2><span class="grow"></span><a class="btn ghost" href="/api/inventory.csv" download>Exporter pour l’assurance</a></div>
+  <p class="hint">Objets, factures, garanties, notices, et où chaque chose est rangée. Les fichiers restent sur ce serveur.</p>
+  <div class="row inv-tools"><input id="inv-q" type="search" placeholder="Où sont les piles ?" aria-label="Chercher un objet" autocomplete="off"></div>
+  <p class="hint" id="inv-sum"></p>
+  <form class="add-task add-item" id="add-item"><input name="nom" placeholder="Nouvel objet" maxlength="80" required aria-label="Nouvel objet"><select name="roomId" id="add-item-room" aria-label="Pièce"></select><button class="btn ghost">+ Objet</button></form>
+  <div id="inventory"></div>
+</div></main>
+
+<main class="band view" id="v-entretien" hidden><div class="wrap">
+  <div class="row care-h"><h2>Entretien</h2><span class="grow"></span><button class="btn ghost" data-a="printLabels">Imprimer les étiquettes</button></div>
+  <p class="hint">Chaque appareil posé sur le plan porte ses tâches et leur fréquence. « Fait » repart pour un cycle. Son étiquette QR, collée sur l’appareil, ouvre cette fiche.</p>
+  <div id="care"></div>
+  <div class="cards" id="checklist"></div>
+</div></main>
+<section class="labels" id="labels" aria-hidden="true"></section>
+
+<main class="band view" id="v-etat-des-lieux" hidden><div class="wrap">
+  <h2>État des lieux</h2>
+  <p class="hint">Photos datées pièce par pièce, à l’entrée et à la sortie, avec les défauts notés. Prises avec le téléphone, réduites avant l’envoi ; elles restent sur ce serveur.</p>
+  <div class="cards" id="edl"></div>
+</div></main>
+
+<main class="band view" id="v-compte" hidden><div class="wrap guide-w">
+  <h2>Compte</h2>
+  <div id="account" style="margin-top:12px"></div>
+</div></main>
+
+<main class="band view" id="v-guide" hidden><div class="wrap guide-w">
+  <div id="absence" style="margin-bottom:16px"></div>
+  <h2>Guide du logement</h2>
+  <p class="hint">Pour un invité ou la personne qui garde l’appart. Les champs vides ne sont pas copiés.</p>
+  <div id="guide" class="guide"></div>
+  <div class="row"><button class="btn" data-a="copyGuide">Copier le guide</button><button class="btn ghost" data-a="shareGuide" id="shareGuide" hidden>Partager</button><span class="hint">À coller dans un message.</span></div>
+  <textarea id="guideOut" class="guide-out" readonly rows="10" aria-label="Le guide, à copier" hidden></textarea>
+</div></main>
+
+<main class="band view" id="v-plan"><div class="wrap planwrap">
+  <div>
+    <div class="tools">
+      <button class="btn on" data-a="dim" data-d="2d">Plan 2D</button>
+      <button class="btn ghost" data-a="dim" data-d="3d">Vue 3D</button>
+      <span class="grow"></span>
+      <button class="btn ghost" data-a="addRoom">+ Pièce</button>
+      <button class="btn ghost" data-a="mode" data-m="zone">+ Zone</button>
+      <button class="btn ghost" data-a="mode" data-m="device">+ Appareil</button>
+      <label class="btn ghost" title="Le JSON (CapturedRoom) ou le DXF d’une app de scan LiDAR, comme RoomTrace">Importer un scan<input type="file" id="scanFile" accept=".json,.dxf,application/json,application/dxf,image/vnd.dxf,text/plain" hidden></label>
+      <label class="btn ghost" title="Un plan d’agence ou un croquis, en image : Claude propose les pièces, à vérifier">Plan depuis une photo<input type="file" id="photoPlanFile" accept="image/jpeg,image/png,image/webp" hidden></label>
+    </div>
+    <div id="start"></div>
+    <div class="stage" id="stage"><svg id="plan" role="img" aria-label="Plan du logement"></svg>
+      <div class="zoom" id="zoom" hidden><button class="btn ghost" data-a="zoom" data-f="0.85" aria-label="Rapprocher">+</button><button class="btn ghost" data-a="zoom" data-f="1.18" aria-label="Éloigner">−</button></div>
+    </div>
+    <div class="sl" id="calqueRow"><label for="calque">Calque</label>
+      <select id="calque"><option value="">aucun</option><option value="lumiere">Lumière du mois</option><option value="soleil">Soleil à l’heure</option><option value="temp">Température</option><option value="humidite">Humidité</option></select></div>
+    <p class="hint heat-legend" id="calqueL" hidden></p>
+    <div class="sl"><label for="mois">Mois</label><input type="range" id="mois" min="1" max="12"><b id="moisL"></b></div>
+    <div class="sl" id="heureRow" hidden><label for="heure">Heure</label><input type="range" id="heure" min="5" max="22" step="0.25" value="12"><b id="heureL"></b>
+      <button class="btn ghost play" id="play" data-a="play" aria-label="Faire défiler les heures">▶</button></div>
+    <div class="sl need"><label for="besoin">Où mettre une plante ?</label>
+      <select id="besoin"><option value="">—</option><option value="faible">peu de lumière</option><option value="moyenne">lumière moyenne</option><option value="forte">beaucoup de lumière</option></select>
+      <span class="hint" id="besoinL"></span></div>
+    <p class="hint" id="hint"></p>
+  </div>
+  <aside class="side" id="side"><p class="hint">Chargement…</p></aside>
+</div></main>
+
+<p class="smp" id="sample" hidden>Le logement affiché est un exemple : déplace et renomme les pièces pour dessiner le tien. <button data-a="clearSample">Partir d’un plan vide</button></p>
+<div id="st" role="status"></div>
+<script type="module" src="/app.js"></script>
+<script src="/devkit/devkit.js" data-app="maison" data-version="0.5.0"></script>
+</body>
+</html>
