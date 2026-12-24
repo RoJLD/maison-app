@@ -2,6 +2,7 @@
   "name": "maison",
   "version": "0.1.0",
   "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Maison: the home's digital twin, a 2D plan and its 3D view, light per zone, appliance care",
   "type": "module",
   "engines": {
