@@ -1,4 +1,4 @@
-// A plan read from a photo by Claude (SPEC §3.18, wi-maison-photo-plan): an image file of an agency plan or a sketch
+// The rooms Claude finds on a photo of a plan (SPEC §3.18, wi-maison-photo-plan): an image file of an agency plan or a sketch
 // (never the live camera) goes, with its sender's consent, to the Claude API, which proposes rooms, windows and doors
 // in metres. Its answer is checked and cleaned here into the same ScanPlan a LiDAR scan gives, so the page previews it
 // and nothing is saved before the person confirms (the scan's « Ajouter au plan »).

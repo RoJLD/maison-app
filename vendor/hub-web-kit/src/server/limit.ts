@@ -1,4 +1,4 @@
-// A rate limit for the sign-in routes (wi-brain-hub-apps-kit-security): so many requests a window per client, then
+// A rate limit for the sign-in routes: so many requests a window per client, then
 // 429 with Retry-After. buildServer (./server/node) mounts it on /auth/* by default; an app may mount it elsewhere.
 // No Node import: the Workers entry can use it too (one isolate's memory there, a first line, not a global count).
 //

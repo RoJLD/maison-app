@@ -1,6 +1,6 @@
 // Scenes (SPEC.md §3.14): a named set of commands to the appliances on the hub's bus (concentration, nuit, absence,
 // réveil), each appliance reached at its bus address `<piece>/<appareil>` (its topic maison/<piece>/<appareil>/set,
-// hub-apps docs/bus.md). Plain ES module: the page and the API import this same file.
+// hub docs/bus.md). Plain ES module: the page and the API import this same file.
 
 /** The appliance types a scene or an automation can command, and what their command sets. */
 export const CONTROLLABLE = { lampe: "allumée ou éteinte, intensité", humidificateur: "en marche ou arrêté", store: "ouverture", autre: "en marche ou arrêté" };
@@ -33,7 +33,7 @@ export const isLocalEvent = (s) => typeof s === "string" && Object.hasOwn(LOCAL_
 /** How long after its hour a timed scene still runs (a PC switched on at 22:00 does not wake the house at 7:00). */
 export const LATE_MINUTES = 60;
 
-// The kit's topic segment (hub-apps bus/bus.js isSegment): lowercase letters, digits, `-` and `_`, at most 64.
+// The kit's topic segment (hub bus/bus.js isSegment): lowercase letters, digits, `-` and `_`, at most 64.
 const SEG = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 
 /**

@@ -1,5 +1,5 @@
 // The AI entry's contract, the Claude artifact runtime's own (`claude.use("sample")`, runtime contract 0.2.105), as
-// the kit's server channels answer it (ADR-027, brain wi-brain-hub-kit-ai): `sample(input, opts) -> {text,
+// the kit's server channels answer it (ADR-027): `sample(input, opts) -> {text,
 // truncated, modelTierApplied}`, `sample.json(input, opts) -> value`, `opts.modelTier` (quick, default, complex),
 // `opts.images`, every failure one `{code, message, text?}`. What the kit adds, and an artifact cannot: a JSON shape
 // check (`opts.shape`), the per-user daily cap and the usage guard (handler.ts).

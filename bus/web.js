@@ -1,4 +1,4 @@
-// The bus for a page with no server of its own (hub-apps docs/bus.md): reads through the hub's bridge (hub-bus),
+// The bus for a page with no server of its own (hub docs/bus.md): reads through the hub's bridge (hub-bus),
 // never MQTT. The bridge must list the page's origin (HUB_BUS_ORIGINS) and the page's CSP allow it (connect-src).
 // Without the bridge, every call answers « off » and the page carries on.
 import { decode } from './bus.js';

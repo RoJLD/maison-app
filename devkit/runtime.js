@@ -1,5 +1,5 @@
-/* The hub kit's runtime adapter (kit 0.3.0, hub-apps ADR-014): a page's actions through whichever channels it
-   has, several live at once, each action taken by the first channel that offers it.
+/* The hub kit's runtime adapter (kit 0.3.0, ADR-014): a page asks for an action, and the first
+   of its channels that knows it does it. A page may have several at once.
 
    Channels, in order:
      desktop   the Claude desktop app, when the page runs there as an installed artifact (window.claude.use

@@ -1,4 +1,4 @@
-// Maison and the Claude API (SPEC §3.18, ADR « a plan read from a photo by Claude »): the server alone calls it, with
+// Maison and the Claude API (SPEC §3.18): the server alone calls it, with
 // the host's key (ANTHROPIC_API_KEY, a secret its owner adds himself; never on the page nor in the repo). Without the
 // key the photo plan is off, and the page says why. The app depends on `AskClaude`, so the tests give it a fake and
 // spend nothing. Taken from Plantes' src/claude/claude.ts.

@@ -1,4 +1,4 @@
-// @hub/web-kit/dev/node: the app's backlog for the devkit's dev face (hub-apps ADR-032). One read-only route,
+// @hub/web-kit/dev/node: the app's backlog for the devkit's dev face (ADR-032). One read-only route,
 // GET /api/hub/dev, that runs the brain's own reads (`brain items --json`, `brain decision pending --json`) for the
 // app's project and answers its open items, what waits on the owner and the app's docs. Node only: it spawns the brain,
 // never through a shell, with fixed arguments. It answers a loopback Host only (127.0.0.1, localhost, [::1]) and

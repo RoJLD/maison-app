@@ -1,4 +1,4 @@
--- Doors and furniture (wi-maison-room-scan, SPEC §2 #19, §3.17, §4, ADR « a scan imported as a plan »): what a LiDAR
+-- Doors and furniture (wi-maison-room-scan, SPEC §2 #19, §3.17, §4): what a LiDAR
 -- scan brings besides the rooms and windows. A door stands on a wall as a window does (its edge in a polygon room,
 -- its wall n/e/s/w in a rectangle; pos along it); a piece of furniture is a rectangle on the floor, turned by its
 -- angle, with its height. A room's deletion takes both. No existing row changes.

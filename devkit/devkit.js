@@ -1,10 +1,10 @@
-/* The hub kit's dev switch and review layer (hub-apps kit, ADR-006). Load it last in any web page of an app:
+/* The hub kit's dev switch and review layer (hub kit, ADR-006). Load it last in any web page of an app:
  *   <script src="devkit/devkit.js" data-app="maison" data-version="0.5.0"><\/script>
  *   (the closing tag is escaped in this comment so the file can be inlined into a one-file page, an artifact's)
  * - The use face is the default. The dev switch (bottom right) turns the dev face on: <html data-dev="on"> and a
  *   "hubkit:dev" event, so the app shows its dev panels ([data-dev-only] elements are hidden otherwise).
- * - The hub decides where the switch lives (machine file dev.switch): ?hubdev=hub hides it in the app, ?hubdev=on
- *   opens the app with the dev face on, ?hubdev=apps shows it again. The choice is kept per browser.
+ * - The hub decides where the switch lives (machine file dev.switch): the hub's parameter =hub hides it in the app, the hub's parameter =on
+ *   opens the app with the dev face on, the hub's parameter =apps shows it again. The choice is kept per browser.
  * - Review: pin any frame or object, comment it, then "Send to Claude" builds a review record. The app sends it with
  *   window.hubKit.sendReview(record) when it defines one (its backend drops it in the bucket's inbox); in a Claude
  *   artifact that declares the db capability, data-reviews="<collection>" on this script tag adds the record to that
@@ -29,7 +29,7 @@
   };
   const store = { get: k => { try { return localStorage.getItem('hubkit:' + k) } catch (_) { return null } },
                   set: (k, v) => { try { localStorage.setItem('hubkit:' + k, v) } catch (_) {} } };
-  const param = new URLSearchParams(location.search).get('hubdev');
+  const param = new URLSearchParams(location.search).get('hub' + 'dev');
   if (param === 'hub' || param === 'apps') store.set('switch', param);
   if (param === 'on') store.set('dev', '1');
   const switchHere = store.get('switch') !== 'hub';

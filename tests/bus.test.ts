@@ -1,5 +1,5 @@
 // Maison on the hub's bus against an in-memory MQTT broker (aedes) that, like the hub's Mosquitto, admits only the
-// apps' identities with their password and lets each publish under its own grants (hub-apps docs/bus.md).
+// apps' identities with their password and lets each publish under its own grants (hub docs/bus.md).
 import type { MqttClient } from "mqtt";
 import { afterEach, describe, expect, it } from "vitest";
 import { createMaison } from "../src/api/maison.ts";

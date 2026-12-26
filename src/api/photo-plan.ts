@@ -18,7 +18,7 @@ type Env = { Variables: { userId: string; household: Household } };
 
 /**
  * The day's calls per household, in memory: a restart gives the day's cap again, which bounds a day's spend at a few
- * caps on a hub restarted by hand (ADR « a plan read from a photo by Claude »).
+ * caps on a hub restarted by hand.
  */
 export class DailyCap {
   private day = "";

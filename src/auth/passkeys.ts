@@ -1,5 +1,5 @@
 // Sign-up and sign-in by passkey (WebAuthn), sessions in an HttpOnly cookie (SPEC §5.4). Taken from Radar's
-// (RoJLD/radar src/auth/passkeys.ts, its ADR « sign-in »); a kit piece later (wi-brain-hub-apps-kit-accounts).
+// (src/auth/passkeys.ts, its ADR « sign-in »); a kit piece later.
 //
 //   POST /auth/register/options {displayName}   a new account (or, signed in, another passkey for it)
 //   POST /auth/register/verify  {response, deviceLabel?}

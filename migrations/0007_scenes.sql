@@ -1,5 +1,4 @@
--- Maison's scenes and automations (wi-maison-scenes, SPEC §2 #17 and #18, §3.14, §3.15, ADR « scenes and
--- automations »). An appliance's bus address `<piece>/<appareil>` goes in devices.source_id, kept since 0001 for it.
+-- Maison's scenes and automations (wi-maison-scenes, SPEC §2 #17 and #18, §3.14, §3.15). An appliance's bus address `<piece>/<appareil>` goes in devices.source_id, kept since 0001 for it.
 -- A scene's actions are JSON [{deviceId, etat?, niveau?, transition?}]; an automation's settings are JSON of its
 -- kind's keys. No existing row changes.
 

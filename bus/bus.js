@@ -1,5 +1,5 @@
-// The hub's bus contract (hub-apps docs/bus.md, ADR-015): topics, the message envelope, who may publish where.
-// Plain ES module, no dependency, the same file in a page, a Node server and the hub's bridge (hub-apps bus/).
+// The hub's bus contract (hub docs/bus.md, ADR-015): topics, the message envelope, who may publish where.
+// Plain ES module, no dependency, the same file in a page, a Node server and the hub's bridge (hub bus/).
 // An app keeps working without the bus: nothing here opens a connection (see node.js and web.js for that).
 
 /** @typedef {{type: string, source: string, ts: string, version: number, data: Record<string, unknown>}} Message */

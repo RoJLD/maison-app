@@ -1,4 +1,4 @@
-// The page's offline outbox (hub-apps ADR-028): what the user does offline is queued in IndexedDB, each event with
+// The page's offline outbox (ADR-028): what the user does offline is queued in IndexedDB, each event with
 // its own client id, and replayed once the network is back. A browser module, plain JavaScript with its types in
 // JSDoc, so the app's server serves it as it is: the web template mounts this folder at /kit
 // (`import { createOutbox, indexedDbStore, jsonSender } from "/kit/outbox.js"`). Plantes' queue of the round

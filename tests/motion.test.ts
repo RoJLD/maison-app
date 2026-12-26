@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// The hub kit's motion lint (hub-apps ADR-065, `hub.ps1 check -Ui maison`) on web/styles.css: no linear easing on an
+// The hub kit's motion lint (ADR-065, `hub.ps1 check -Ui maison`) on web/styles.css: no linear easing on an
 // interface transition, literal durations within 100-300 ms, the kit's motion tokens where a transition is tuned,
-// and a reduced-motion rule that stops them (brain wi-brain-hub-ui-offline-pages).
+// and a reduced-motion rule that stops them.
 const css = readFileSync(join(import.meta.dirname, "..", "web", "styles.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const transitions = [...css.matchAll(/(?:^|[;{])\s*(transition|animation)\s*:\s*([^;}]+)/g)].map((m) => (m[2] ?? "").trim());
 const literalMs = (v: string) =>

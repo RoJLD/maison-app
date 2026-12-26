@@ -173,7 +173,7 @@ export function createApp({ store, auth, samples = true, tournee = async () => n
   app.delete("/api/furniture/:id", async (c) => c.json(await store.scans.removeFurniture(h(c), id(c))));
   app.delete("/api/doors/:id", async (c) => c.json(await store.scans.removeDoor(h(c), id(c))));
 
-  // --- a plan read from a photo by Claude (SPEC §3.18): previewed as a scan, imported through the route above ---
+  // --- the rooms Claude finds on a photo of a plan (SPEC §3.18): previewed as a scan, imported through the route above ---
 
   mountPhotoPlan(app, store, ai);
 

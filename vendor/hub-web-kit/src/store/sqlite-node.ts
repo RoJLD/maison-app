@@ -1,5 +1,5 @@
 // SQLite on Node (node:sqlite, built in since Node 22.5): an app's local store and its tests' store. Taken from
-// Plantes' (RoJLD/plantes src/store/sqlite-node.ts), itself Radar's with the batch in one transaction (ADR-017).
+// Plantes' (src/store/sqlite-node.ts), itself Radar's with the batch in one transaction (ADR-017).
 import { DatabaseSync } from "node:sqlite";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
