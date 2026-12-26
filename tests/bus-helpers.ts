@@ -1,5 +1,5 @@
 // An in-memory MQTT broker (aedes) that, like the hub's Mosquitto, admits only the apps' identities with their password
-// and lets each publish under its own grants (hub-apps docs/bus.md); and another app's side, a plain MQTT client.
+// and lets each publish under its own grants (hub docs/bus.md); and another app's side, a plain MQTT client.
 import { randomBytes } from "node:crypto";
 import { createServer, type Server } from "node:net";
 import { Aedes } from "aedes";

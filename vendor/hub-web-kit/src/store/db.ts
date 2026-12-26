@@ -1,9 +1,9 @@
 // The SQL engine a store runs on, reduced to what it needs, so that one store runs on SQLite (Node) and on D1
 // (Cloudflare Workers): positional parameters (?), rows as plain objects, and a batch of writes applied all or none.
-// Taken from Plantes' (RoJLD/plantes src/store/db.ts), itself Radar's with the batch added (ADR-017).
+// Taken from Plantes' (src/store/db.ts), itself Radar's with the batch added (ADR-017).
 // No Node import here: a Workers bundle takes this file alone.
 // Adapters: D1 (`d1Db`, here), SQLite (`./store/sqlite`). Slot named, not built: `./store/postgres` for the server
-// profile on a server node (KF-3, brain wi-brain-hub-kit-store-postgres), the same interface with `?`
+// profile on a server node (KF-3), the same interface with `?`
 // rewritten as `$n` and `batch` in one transaction.
 
 export type SqlValue = string | number | null;

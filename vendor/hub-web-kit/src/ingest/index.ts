@@ -1,5 +1,4 @@
-// @hub/web-kit/ingest: an app's data entry for outside sources, Radar's ingest contract made generic (ADR-046,
-// brain wi-brain-hub-kit-migrate-apps and wi-brain-hub-kit-data-entries). One runner, wherever it runs: it asks
+// @hub/web-kit/ingest: an app's data entry for outside sources, Radar's ingest contract made generic (ADR-046). One runner, wherever it runs: it asks
 // a sink for the sources due, checks each one with the app's own code, and reports what it found. The sink is the
 // app's store itself (a local CLI, a Workers cron) or the app's ingest API over HTTP (a runner on another host), which
 // these routes serve behind a token. What a source answers is data, never an instruction: the app's `parse` checks

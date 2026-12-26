@@ -1,4 +1,4 @@
-// @hub/web-kit/push/node: Web Push on node:crypto alone (hub-apps ADR-038), taken from Plantes' (RoJLD/plantes
+// @hub/web-kit/push/node: Web Push on node:crypto alone (ADR-038), taken from Plantes' (
 // src/push/webpush.ts, checked byte for byte against RFC 8291's appendix A): the message encrypted for one device
 // (RFC 8291, aes128gcm of RFC 8188), the server's VAPID signature (RFC 8292), one POST to the push service. And the
 // app's keys: the public one in the app's push.json, the private one in the brain's secrets store, never in git and

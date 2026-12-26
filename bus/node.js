@@ -1,4 +1,4 @@
-// The bus for an app's Node server (hub-apps docs/bus.md): publish under its own prefix, subscribe, read states.
+// The bus for an app's Node server (hub docs/bus.md): publish under its own prefix, subscribe, read states.
 // Off when HUB_BUS_URL is not set or the `mqtt` package is not installed: every call then does nothing and says so,
 // so the app keeps working without the bus. The broker's ACL is the real guard; the checks here fail early.
 import { canPublish, decode, encode, envelope, eventTopic, matches, retained, stateTopic, validate } from './bus.js';

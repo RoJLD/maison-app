@@ -1,4 +1,4 @@
-// @hub/web-kit/push: the app server's Web Push piece (hub-apps ADR-038), the server side of Plantes' daily reminder
+// @hub/web-kit/push: the app server's Web Push piece (ADR-038), the server side of Plantes' daily reminder
 // made generic. The devices' subscriptions in the app's store (SqlDb, the table of PUSH_MIGRATION), the routes the
 // page's helper calls (`/kit/push.js`), and `notify`, which sends one message to a user's devices and drops the ones
 // the push service says are gone. The sender is a parameter: `nodeSender` (./push/node, RFC 8291 and RFC 8292 on
@@ -13,7 +13,7 @@ import { Hono } from "hono";
 import type { SqlDb } from "../store/db.ts";
 
 /** The table of the devices' subscriptions: the app's migration (`migrations/0001_push.sql` in the web template). */
-export const PUSH_MIGRATION = `-- The devices that receive this app's notifications (Web Push, hub-apps ADR-038): one row per browser
+export const PUSH_MIGRATION = `-- The devices that receive this app's notifications (Web Push, ADR-038): one row per browser
 -- subscription, its push service's endpoint as the key, the user it belongs to, and the two keys the message is
 -- encrypted for. Removed when the device unsubscribes or the push service answers 404 or 410.
 CREATE TABLE IF NOT EXISTS push_subscriptions (

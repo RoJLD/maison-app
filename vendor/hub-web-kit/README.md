@@ -2,17 +2,17 @@
 
 The hub kit's shared web code (ADR-017): the store and the server that Radar built and Plantes copied, written once
 here and copied into each web app, since 0.2.0 the server side of the AI entry (ADR-027), and since 0.3.0 the page's
-offline outbox (ADR-028), since 0.4.0 the devkit's backlog route (ADR-032), since 0.5.0 Web Push (ADR-038), since 0.6.0 the sign-in routes' rate limit (ADR-043), and since 0.7.0 the ingest contract (ADR-046). Private; TypeScript sources, compiled by the app's own tools (tsx, vitest, tsc, wrangler),
+offline outbox (ADR-028), since 0.4.0 the devkit's backlog route (ADR-032), since 0.5.0 Web Push (ADR-038), since 0.6.0 the sign-in routes' rate limit (ADR-043), and since 0.7.0 the ingest contract (ADR-046). TypeScript sources, compiled by the app's own tools (tsx, vitest, tsc, wrangler),
 and the page's modules in plain JavaScript (`src/client`).
 
-**Do not edit a copy.** An app's `vendor/hub-web-kit/` is written by `hub.ps1 kit-update` from hub-apps `kit/web`,
-read-only, with its stamp `hub-web-kit.stamp.json`. A change goes into hub-apps `kit/web` (tests, a version bump),
+**Do not edit a copy.** An app's `vendor/hub-web-kit/` is written by `hub.ps1 kit-update` from hub `kit/web`,
+read-only, with its stamp `hub-web-kit.stamp.json`. A change goes into hub `kit/web` (tests, a version bump),
 then `kit-update` takes it to the apps. `hub.ps1 status` shows a copy edited by hand.
 
 ## Taking it in an app
 
 ```powershell
-# in hub-apps
+# in hub
 .\hub.ps1 kit-update <app>          # the plan
 .\hub.ps1 kit-update <app> -Apply   # writes vendor\hub-web-kit and its stamp, nothing else
 ```
@@ -29,17 +29,17 @@ dependencies: the app's own.
 | `@hub/web-kit/store/sqlite` | `openSqlite(path)` (foreign keys, WAL), `migrate(db, dir)` (the app's `migrations/*.sql` in name order, each in a transaction, recorded in `_migrations`; the same files as `wrangler d1 migrations apply`), `sqliteDb(db)` |
 | `@hub/web-kit/server` | the page's guards on any host: `DEFAULT_CSP`, `cspWith({ "img-src": ["blob:"] })`, `setSecurityHeaders`, `API_PREFIXES`, `originFrom(raw, name)` (an origin, nothing after it), `hostOf(origin)` |
 | `@hub/web-kit/server/node` | `buildServer({ routes, port, webRoot, mounts, allowedHosts, csp, apiPrefixes, spaFallback, authLimit })` (since 0.6.0 `/auth/*` rate limited by default), `startServer({ fetch, port })` (127.0.0.1 only), `portFrom(argv, env, { envVar, fallback, name })`, `hostAllowed` |
-| `@hub/web-kit/server/limit` | the rate limit (0.6.0, hub-apps ADR-043): `rateLimit({ windowMs, max, methods, key, maxKeys, now })`, `clientAddress(c)` (loopback-aware), `isLoopback`, `peerAddress`; also exported by `./server/node`. No Node import (Workers) |
+| `@hub/web-kit/server/limit` | the rate limit (0.6.0, ADR-043): `rateLimit({ windowMs, max, methods, key, maxKeys, now })`, `clientAddress(c)` (loopback-aware), `isLoopback`, `peerAddress`; also exported by `./server/node`. No Node import (Workers) |
 | `@hub/web-kit/server/worker` | `workerEntry({ originVar, binding, create, scheduled })`: the Cloudflare Workers module over D1 |
 | `@hub/web-kit/ai` | the AI entry's server (ADR-027): `createAi({ runner, cap, guard, userOf })` (`fetch(request)` for `/api/ai/sample`, `sample`, `json`), `apiRunner({ apiKey, models })`, `memoryCap(n)`, `storeCap(db, n)`, `checkShape`, `parseJsonReply`, `AiError`. No Node import (Workers) |
 | `@hub/web-kit/ai/node` | `cliRunner({ readOnlyTools, cwd, models })` (`claude -p`), `brainUsageGuard()` (`brain usage guard`), `execFile` |
-| `@hub/web-kit/dev/node` | the devkit's backlog route (0.4.0, hub-apps ADR-032): `devRoutes({ project, items, root, docs, command, timeoutMs, cacheMs })` answers `GET /api/hub/dev`; `devRequestAllowed(request)`, `itemsOf`, `waitingOf`, `docsOf`, `DEV_PATH`. Node only (it spawns the brain) |
-| `@hub/web-kit/push` | Web Push's server side (0.5.0, hub-apps ADR-038): `createPush({ db, publicKey, send, offReason, userOf, accept, testMessage })` (`routes`: `GET /api/push`, `POST /api/push/subscribe`, `/unsubscribe`, `/test`; `notify(user, message)`; `store`), `PUSH_MIGRATION`, `pushStore(db)`, `isPushEndpoint`, `validKeys`, `targetOf`, `pushWriteAllowed`, `PUSH_DOMAINS`, `MAX_DEVICES`. No Node import (Workers) |
+| `@hub/web-kit/dev/node` | the devkit's backlog route (0.4.0, ADR-032): `devRoutes({ project, items, root, docs, command, timeoutMs, cacheMs })` answers `GET /api/hub/dev`; `devRequestAllowed(request)`, `itemsOf`, `waitingOf`, `docsOf`, `DEV_PATH`. Node only (it spawns the brain) |
+| `@hub/web-kit/push` | Web Push's server side (0.5.0, ADR-038): `createPush({ db, publicKey, send, offReason, userOf, accept, testMessage })` (`routes`: `GET /api/push`, `POST /api/push/subscribe`, `/unsubscribe`, `/test`; `notify(user, message)`; `store`), `PUSH_MIGRATION`, `pushStore(db)`, `isPushEndpoint`, `validKeys`, `targetOf`, `pushWriteAllowed`, `PUSH_DOMAINS`, `MAX_DEVICES`. No Node import (Workers) |
 | `@hub/web-kit/push/node` | the sender and the keys (0.5.0): `nodeSender(vapid, { fetch, accept, ttl })`, `encrypt` (RFC 8291), `vapidAuthorization` (RFC 8292), `vapidFrom`, `newVapidKeys`, `secretPath(name)`, `readPushConfig(root)`, `loadPushKeys(root)`, `writeVapidKeys(root, { replace })`. Node only |
 | `@hub/web-kit/client/push` | the page's push helper (0.5.0), served under `/kit/push.js`: `pushSupported`, `permission`, `pushState`, `currentSubscription`, `subscribe({ label })`, `unsubscribe`, `sendTest`, `PushError` |
-| `@hub/web-kit/ingest` | the ingest contract (0.7.0, hub-apps ADR-046), Radar's made generic: `runIngest({ sink, check, failed, limit })`, `Sink` (`due`, `report`), `httpSink(apiBase, token, { fetch, prefix, timeoutMs })`, `ingestRoutes({ token, due, report, parse, prefix })` (`GET /ingest/due`, `POST /ingest/report`, a bearer token), `sameToken`, `bearerOf`, `dueLimit`. No Node import (Workers) |
+| `@hub/web-kit/ingest` | the ingest contract (0.7.0, ADR-046), Radar's made generic: `runIngest({ sink, check, failed, limit })`, `Sink` (`due`, `report`), `httpSink(apiBase, token, { fetch, prefix, timeoutMs })`, `ingestRoutes({ token, due, report, parse, prefix })` (`GET /ingest/due`, `POST /ingest/report`, a bearer token), `sameToken`, `bearerOf`, `dueLimit`. No Node import (Workers) |
 | `@hub/web-kit/testing` | `memoryDb(migrationsDir)`, `fakeD1(db)` (D1 played by node:sqlite) for the app's tests |
-| `@hub/web-kit/client/outbox` | the page's offline outbox (0.3.0, hub-apps ADR-028), a browser module in plain JavaScript (types in JSDoc), served as it is: the web template mounts `src/client` at `/kit`. `createOutbox({ send, store, newId, now })` gives `add(event)`, `pending()`, `flush()`, `watch(target, onError)`; `indexedDbStore(name)`, `memoryStore()`, `jsonSender(url)`, `OutboxSendError` |
+| `@hub/web-kit/client/outbox` | the page's offline outbox (0.3.0, ADR-028), a browser module in plain JavaScript (types in JSDoc), served as it is: the web template mounts `src/client` at `/kit`. `createOutbox({ send, store, newId, now })` gives `add(event)`, `pending()`, `flush()`, `watch(target, onError)`; `indexedDbStore(name)`, `memoryStore()`, `jsonSender(url)`, `OutboxSendError` |
 
 ## The offline outbox (the page)
 
@@ -67,7 +67,7 @@ await outbox.flush().catch(() => {}); // try now; offline, the queue waits
 
 The store's adapters: D1 (`d1Db`) and SQLite (`sqliteDb`), the defaults (KF-3: local, offline, no Docker). A third
 slot is named, not built: `@hub/web-kit/store/postgres`, for the server profile on a server node, over its live
-Supabase with one schema and one role per app (brain wi-brain-hub-kit-store-postgres). It keeps the same
+Supabase with one schema and one role per app. It keeps the same
 `SqlDb` (its `?` rewritten as `$n`, `batch` in one transaction), so an app's store code does not change.
 
 The Node server, as both apps had it, the stricter where they differed:
@@ -270,7 +270,7 @@ const sink = httpSink("https://radar.example.org", process.env.RADAR_INGEST_TOKE
   without its source's cursor moved.
 - The token is the host's secret (a manifest's `secrets`, ADR-043; `wrangler secret` on Workers), never in git.
 
-## Changing it (in hub-apps)
+## Changing it (in hub)
 
 ```powershell
 cd kit\web

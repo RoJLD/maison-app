@@ -95,7 +95,7 @@ $steps = @(
     @{ name = 'node'; what = 'Node.js 24 or later, on the PATH'
        done = { $v = (Get-Command node -ErrorAction SilentlyContinue); if (-not $v) { $false } else { [int]((& node --version).TrimStart('v').Split('.')[0]) -ge 24 } }
        run = { throw 'install Node.js 24 or later (https://nodejs.org), then run this again' } },
-    @{ name = 'deps'; what = 'the dependencies at pnpm-lock.yaml (pnpm install --frozen-lockfile, the shared store of hub-apps ADR-002); again after a pull that changed the lockfile'
+    @{ name = 'deps'; what = 'the dependencies at pnpm-lock.yaml (pnpm install --frozen-lockfile, the shared store of ADR-002); again after a pull that changed the lockfile'
        done = { $stamp = Join-Path $root 'node_modules\.maison-lock.sha256'
                 (Test-Path -LiteralPath $stamp) -and ((Get-Content -LiteralPath $stamp -Raw).Trim() -eq (Get-FileHash -LiteralPath (Join-Path $root 'pnpm-lock.yaml') -Algorithm SHA256).Hash) }
        run = { Push-Location $root

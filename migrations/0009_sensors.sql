@@ -1,4 +1,4 @@
--- Maison's sensors (wi-maison-sensors, SPEC §2 #20, §3.16, §5.8, ADR « sensors through Zigbee2MQTT »): a Zigbee2MQTT
+-- Maison's sensors (wi-maison-sensors, SPEC §2 #20, §3.16, §5.8): a Zigbee2MQTT
 -- device followed by its friendly name, placed in a room and, when it measures a corner, a zone. Moving it to another
 -- zone keeps its past readings where they were taken. Its readings go to the readings table, source « capteur », with
 -- their zone. No existing row changes.

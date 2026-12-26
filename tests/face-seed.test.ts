@@ -1,4 +1,4 @@
-// The artifact face's record (kit.json artifact, hub-apps ADR-059): `hub.ps1 artifact maison` starts the server on a
+// The artifact face's record (kit.json artifact, ADR-059): `hub.ps1 artifact maison` starts the server on a
 // throwaway store, where the new household gets the app's invented sample flat (its plan, zones, appliances), then
 // records the page's reads. Every read the face records must answer, or the face would show less than the sample.
 import { readFileSync } from "node:fs";

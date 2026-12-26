@@ -1,6 +1,6 @@
 // Writes Maison's PNG icons (web/icons/icon-192.png, icon-512.png, icon-maskable-512.png) from the same drawing as
 // web/icons/icon.svg, with no dependency: each pixel is the shapes' colour, 4x4 supersampled, then deflated by zlib.
-// The PNG encoder is Radar's (RoJLD/radar tools/make-icons.mjs).
+// The PNG encoder is Radar's (tools/make-icons.mjs).
 //   node tools/make-icons.mjs
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';

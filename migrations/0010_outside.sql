@@ -1,5 +1,4 @@
--- The outside world and presence (wi-maison-presence-weather, SPEC §2 #22, §3.19, §5.9, ADR « the outside world and
--- presence »): whether the home asks Open-Meteo for its weather and pollen (off until its household turns it on: the
+-- The outside world and presence (wi-maison-presence-weather, SPEC §2 #22, §3.19, §5.9): whether the home asks Open-Meteo for its weather and pollen (off until its household turns it on: the
 -- position rounded to 0.1° then leaves the hub), and the household's phones, followed by their wifi address on the
 -- hub's ARP table. No existing row changes.
 

@@ -1,4 +1,4 @@
-// Maison on the hub's bus (SPEC §5.5, hub-apps docs/bus.md) through the kit's client (bus/node.js), as the identity
+// Maison on the hub's bus (SPEC §5.5, hub docs/bus.md) through the kit's client (bus/node.js), as the identity
 // « maison »: it publishes hub/maison/absence when the absence changes, and keeps Plantes' retained round of the day
 // (hub/plantes/etat/tournee) for the morning card and the reminder. Without HUB_BUS_URL, or while the broker is away,
 // Maison works as before: the card says Plantes is not linked, and the absence stays noted in Maison.
@@ -68,7 +68,7 @@ export interface BusLink extends Commander {
   /**
    * Calls fn with each Zigbee2MQTT device's name and state message (zigbee2mqtt/<name>, raw JSON outside the
    * contract), for the sensors (wi-maison-sensors). The broker must let Maison read zigbee2mqtt/# (its manifest's
-   * bus.reads, hub-apps): until then nothing comes.
+   * bus.reads, hub): until then nothing comes.
    */
   onZigbee(fn: (name: string, payload: unknown) => void): void;
   /** A measurement on maison/<piece>/<zone>/<mesure>, retained, in the contract's envelope. */
@@ -95,7 +95,7 @@ export function absenceData(a: Absence): Record<string, unknown> {
 
 /**
  * The variable Maison's own password is read from first: HUB_BUS_PASSWORD_<ID>, the identity upper-cased with `-` as
- * `_` (hub-apps kit 0.18.0's passwordVar). HUB_BUS_PASSWORD, read after it, is also the hub-bus bridge's variable.
+ * `_` (hub kit 0.18.0's passwordVar). HUB_BUS_PASSWORD, read after it, is also the hub-bus bridge's variable.
  */
 export const passwordVar = (identity: string) => `HUB_BUS_PASSWORD_${identity.toUpperCase().replace(/-/g, "_")}`;
 

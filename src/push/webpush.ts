@@ -1,4 +1,4 @@
-// Web Push on node:crypto alone (ADR « Web Push without a library »): the message encrypted for one subscription
+// Web Push on node:crypto alone: the message encrypted for one subscription
 // (RFC 8291, aes128gcm of RFC 8188), the server's VAPID signature (RFC 8292), and one POST to the push service. The
 // keys come from the environment (tools/vapid-keys.mjs makes them); none is ever in the repo.
 import { createECDH, createHmac, createCipheriv, createPrivateKey, randomBytes, sign, type KeyObject } from "node:crypto";

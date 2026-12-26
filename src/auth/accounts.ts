@@ -1,5 +1,5 @@
 // The accounts' rows: passkeys, sessions, pending challenges. A session's token is kept only as its SHA-256.
-// Taken from Radar's (RoJLD/radar src/auth/accounts.ts); a kit piece later (wi-brain-hub-apps-kit-accounts).
+// Taken from Radar's (src/auth/accounts.ts); a kit piece later.
 import type { SqlDb } from "@hub/web-kit/store";
 
 /** The SHA-256 of a text, hexadecimal (WebCrypto: Node and Workers alike). */

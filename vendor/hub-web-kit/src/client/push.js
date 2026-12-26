@@ -1,4 +1,4 @@
-// The page's side of Web Push (hub-apps ADR-038): whether this browser can receive the app's notifications, this
+// The page's side of Web Push (ADR-038): whether this browser can receive the app's notifications, this
 // device's subscription, and the subscription itself, asked only from a click (browsers refuse the permission
 // otherwise). A browser module, plain JavaScript with its types in JSDoc, served as it is under /kit by the web
 // template (`const push = await import("/kit/push.js")`). Plantes' web/push.js, with the server's routes of
