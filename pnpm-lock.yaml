@@ -189,11 +189,11 @@ importers:
         specifier: ^1.17.0
         version: 1.17.0
       '@hono/node-server':
-        specifier: ^2.1.11
-        version: 2.1.11(hono@4.13.28)
+        specifier: ^2.1.13
+        version: 2.2.0(hono@4.13.28)
       '@hub/web-kit':
         specifier: file:vendor/hub-web-kit
-        version: file:vendor/hub-web-kit(@hono/node-server@2.1.11(hono@4.13.28))(hono@4.13.28)
+        version: file:vendor/hub-web-kit(@hono/node-server@2.2.0(hono@4.13.28))(hono@4.13.28)
       '@simplewebauthn/server':
         specifier: ^14.1.0
         version: 14.1.0
@@ -478,9 +478,9 @@ packages:
   '@hexagon/base64@1.1.28':
     resolution: {integrity: sha512-lhqDEAvWixy3bZ+UOYbPwUbBkwBq5C1LAJ/xPC8Oi+lL54oyakv/npbA0aU2hgCsx/1NUd4IBvV03+aUBWxerw==}
 
-  '@hono/node-server@2.1.11':
-    resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
-    engines: {node: '>=20'}
+  '@hono/node-server@2.2.0':
+    resolution: {integrity: sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
@@ -1737,15 +1737,15 @@ snapshots:
 
   '@hexagon/base64@1.1.28': {}
 
-  '@hono/node-server@2.1.11(hono@4.13.28)':
+  '@hono/node-server@2.2.0(hono@4.13.28)':
     dependencies:
       hono: 4.13.28
 
-  '@hub/web-kit@file:vendor/hub-web-kit(@hono/node-server@2.1.11(hono@4.13.28))(hono@4.13.28)':
+  '@hub/web-kit@file:vendor/hub-web-kit(@hono/node-server@2.2.0(hono@4.13.28))(hono@4.13.28)':
     dependencies:
       hono: 4.13.28
     optionalDependencies:
-      '@hono/node-server': 2.1.11(hono@4.13.28)
+      '@hono/node-server': 2.2.0(hono@4.13.28)
 
   '@humanfs/core@0.19.2':
     dependencies:
